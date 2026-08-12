@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NeptunData — Tecnología que impulsa tu negocio</title>
+<meta name="description" content="NeptunData desarrolla soluciones digitales a medida: ERP, CRM, tiendas online, sistemas de almacén, plataformas educativas, apps móviles y páginas web.">
+
+<link rel="icon" type="image/png" href="assets/img/logo-trimmed.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ============ CURSOR / PROGRESS ============ -->
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<!-- ============ 01. NAVBAR ============ -->
+<header class="navbar" id="navbar">
+  <div class="container navbar__inner">
+    <a href="#inicio" class="navbar__brand">
+      <img src="assets/img/logo-trimmed.png" alt="NeptunData" class="navbar__logo">
+      <span class="navbar__wordmark">NEPTUN<strong>DATA</strong></span>
+    </a>
+
+    <nav class="navbar__nav" id="navMenu">
+      <a href="#inicio" class="navbar__link">Inicio</a>
+      <a href="#servicios" class="navbar__link">Servicios</a>
+      <a href="#nosotros" class="navbar__link">Nosotros</a>
+      <a href="#proyectos" class="navbar__link">Proyectos</a>
+      <a href="#tecnologias" class="navbar__link">Tecnologías</a>
+      <a href="#contacto" class="navbar__link">Contacto</a>
+      <a href="#contacto" class="btn btn--primary btn--sm navbar__cta">Solicitar propuesta</a>
+    </nav>
+
+    <button class="navbar__toggle" id="navToggle" aria-label="Abrir menú" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main>
+
+<!-- ============ 02. HERO ============ -->
+<section class="hero" id="inicio">
+  <div class="hero__grid" aria-hidden="true"></div>
+  <div class="hero__spotlight" id="heroSpotlight" aria-hidden="true"></div>
+  <svg class="hero__circuit" aria-hidden="true" viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
+    <g class="circuit-lines" fill="none" stroke-width="1.4">
+      <path d="M -50 620 L 180 620 L 230 570 L 430 570 L 480 620 L 760 620" />
+      <path d="M -50 720 L 120 720 L 170 670 L 520 670 L 570 720 L 900 720 L 950 670 L 1250 670" />
+      <path d="M 1250 200 L 980 200 L 930 250 L 700 250 L 650 300" />
+      <path d="M 1250 340 L 1020 340 L 970 390 L 760 390" />
+      <path d="M -50 150 L 200 150 L 250 200 L 420 200" />
+    </g>
+    <g class="circuit-nodes" stroke-width="1.4">
+      <circle cx="230" cy="570" r="4"/>
+      <circle cx="480" cy="620" r="4"/>
+      <circle cx="170" cy="670" r="4"/>
+      <circle cx="570" cy="720" r="4"/>
+      <circle cx="950" cy="670" r="4"/>
+      <circle cx="930" cy="250" r="4"/>
+      <circle cx="650" cy="300" r="5" class="pulse"/>
+      <circle cx="970" cy="390" r="4"/>
+      <circle cx="250" cy="200" r="4"/>
+      <circle cx="420" cy="200" r="5" class="pulse"/>
+    </g>
+  </svg>
+
+  <div class="container hero__inner">
+    <div class="hero__copy" data-reveal>
+      <span class="eyebrow">Software · Automatización · Datos</span>
+      <h1 class="hero__title">Tecnología que impulsa <span class="text-gradient">tu negocio.</span></h1>
+      <p class="hero__subtitle">Desarrollamos soluciones digitales para automatizar procesos, mejorar la gestión y llevar tu negocio al siguiente nivel.</p>
+      <div class="hero__actions">
+        <a href="#contacto" class="btn btn--primary">Solicitar propuesta</a>
+        <a href="#servicios" class="btn btn--ghost">Explorar servicios</a>
+      </div>
+      <div class="hero__stats">
+        <div class="hero__stat"><span data-count="8" data-suffix="">0</span>líneas de solución</div>
+        <div class="hero__stat"><span data-count="4" data-suffix="">0</span>fases de trabajo claras</div>
+        <div class="hero__stat"><span data-count="100" data-suffix="%">0%</span>a medida del proceso</div>
+      </div>
+    </div>
+
+    <div class="hero__visual" data-reveal>
+      <div class="hero__logo-halo">
+        <img src="assets/img/logo-trimmed.png" alt="Logotipo NeptunData: ave tecnológica sobre circuitos" class="hero__logo">
+      </div>
+      <div class="hero__card hero__card--top">
+        <span class="dot dot--live"></span> Sistema en línea
+      </div>
+      <div class="hero__card hero__card--bottom">
+        <span class="hero__card-label">Procesos digitalizados</span>
+        <span class="hero__card-value">+38%</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 03. SERVICIOS ============ -->
+<section class="section" id="servicios">
+  <div class="container">
+    <div class="section__head" data-reveal>
+      <span class="eyebrow">Portafolio de soluciones</span>
+      <h2 class="section__title">Soluciones digitales para cada necesidad.</h2>
+      <p class="section__lead">Ocho líneas de trabajo que cubren desde la gestión interna hasta la venta digital, pensadas para adaptarse al proceso real de tu organización.</p>
+    </div>
+
+    <div class="services-grid">
+
+      <article class="service-card" data-reveal>
+        <div class="service-card__icon">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M4 7a8 3 0 0 0 16 0 8 3 0 0 0 -16 0Z"/><path d="M4 7v10a8 3 0 0 0 16 0V7"/><path d="M4 12a8 3 0 0 0 16 0"/></svg>
+        </div>
+        <h3 class="service-card__title">ERP</h3>
+        <p class="service-card__desc">Sistemas integrales para administrar ventas, compras, inventario, clientes, proveedores y reportes.</p>
+        <span class="service-card__benefit">Digitalización y centralización de operaciones.</span>
+        <a href="#contacto" class="service-card__link">Conocer solución <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </article>
+
+      <article class="service-card" data-reveal>
+        <div class="service-card__icon">
+          <svg viewBox="0 0 24 24" fill="none"><circle cx="9" cy="7" r="3"/><path d="M2 20c0-3.5 3-6 7-6s7 2.5 7 6"/><circle cx="17" cy="8" r="2.2"/><path d="M15.5 13.2c2.6.4 4.5 2.3 4.5 4.8"/></svg>
+        </div>
+        <h3 class="service-card__title">CRM</h3>
+        <p class="service-card__desc">Gestión de clientes, prospectos, seguimiento comercial, oportunidades y comunicación.</p>
+        <span class="service-card__benefit">Mejor seguimiento y organización comercial.</span>
+        <a href="#contacto" class="service-card__link">Conocer solución <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </article>
+
+      <article class="service-card" data-reveal>
+        <div class="service-card__icon">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M4 8l1.5-4h13L20 8"/><path d="M4 8h16v11a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V8Z"/><path d="M9 12a3 3 0 0 0 6 0"/></svg>
+        </div>
+        <h3 class="service-card__title">Tiendas Online</h3>
+        <p class="service-card__desc">E-commerce a medida con catálogo, carrito, pedidos, pagos y gestión de productos.</p>
+        <span class="service-card__benefit">Venta digital y mayor alcance comercial.</span>
+        <a href="#contacto" class="service-card__link">Conocer solución <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </article>
+
+      <article class="service-card" data-reveal>
+        <div class="service-card__icon">
+          <svg viewBox="0 0 24 24" fill="none"><rect x="3" y="7" width="18" height="13" rx="1.5"/><path d="M3 12h18"/><path d="M8 7V4h8v3"/></svg>
+        </div>
+        <h3 class="service-card__title">Sistemas de Almacén</h3>
+        <p class="service-card__desc">Control de stock, entradas, salidas, movimientos, ubicaciones y alertas.</p>
+        <span class="service-card__benefit">Mayor control y trazabilidad del inventario.</span>
+        <a href="#contacto" class="service-card__link">Conocer solución <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </article>
+
+      <article class="service-card" data-reveal>
+        <div class="service-card__icon">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M12 3 2 8l10 5 10-5-10-5Z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/></svg>
+        </div>
+        <h3 class="service-card__title">Sistemas Educativos</h3>
+        <p class="service-card__desc">Plataformas para estudiantes, docentes, cursos, evaluaciones, asistencia y reportes.</p>
+        <span class="service-card__benefit">Gestión académica centralizada.</span>
+        <a href="#contacto" class="service-card__link">Conocer solución <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </article>
+
+      <article class="service-card" data-reveal>
+        <div class="service-card__icon">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M4 4h4l1 3h11l-1.5 8h-9L7 6H4"/><circle cx="10" cy="19" r="1.4"/><circle cx="17" cy="19" r="1.4"/></svg>
+        </div>
+        <h3 class="service-card__title">Ventas y Compras</h3>
+        <p class="service-card__desc">Registro de operaciones, control de documentos, clientes, proveedores y reportes.</p>
+        <span class="service-card__benefit">Agilidad y reducción de tareas manuales.</span>
+        <a href="#contacto" class="service-card__link">Conocer solución <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </article>
+
+      <article class="service-card" data-reveal>
+        <div class="service-card__icon">
+          <svg viewBox="0 0 24 24" fill="none"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2"/></svg>
+        </div>
+        <h3 class="service-card__title">Aplicaciones Móviles</h3>
+        <p class="service-card__desc">Apps Android/iOS para clientes, trabajadores, servicios y procesos específicos.</p>
+        <span class="service-card__benefit">Acceso a información desde cualquier lugar.</span>
+        <a href="#contacto" class="service-card__link">Conocer solución <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </article>
+
+      <article class="service-card" data-reveal>
+        <div class="service-card__icon">
+          <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 2.5 15.4 0 18M12 3c-2.5 2.6-2.5 15.4 0 18"/></svg>
+        </div>
+        <h3 class="service-card__title">Páginas Web</h3>
+        <p class="service-card__desc">Sitios corporativos, landing pages, portales y plataformas web responsivas.</p>
+        <span class="service-card__benefit">Presencia digital profesional y captación.</span>
+        <a href="#contacto" class="service-card__link">Conocer solución <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ 04. SOLUCIONES A MEDIDA ============ -->
+<section class="section section--split" id="nosotros">
+  <div class="container split">
+    <div class="split__visual" data-reveal>
+      <div class="dashboard-mock">
+        <div class="dashboard-mock__bar">
+          <span></span><span></span><span></span>
+          <div class="dashboard-mock__pill">neptundata.app</div>
+        </div>
+        <div class="dashboard-mock__body">
+          <div class="dashboard-mock__side">
+            <div class="dashboard-mock__side-item active"></div>
+            <div class="dashboard-mock__side-item"></div>
+            <div class="dashboard-mock__side-item"></div>
+            <div class="dashboard-mock__side-item"></div>
+          </div>
+          <div class="dashboard-mock__main">
+            <div class="dashboard-mock__kpis">
+              <div class="kpi"><span class="kpi__value">↑ 24%</span><span class="kpi__label">Eficiencia</span></div>
+              <div class="kpi"><span class="kpi__value">1,204</span><span class="kpi__label">Registros</span></div>
+              <div class="kpi"><span class="kpi__value">98.2%</span><span class="kpi__label">Disponibilidad</span></div>
+            </div>
+            <div class="dashboard-mock__chart">
+              <svg viewBox="0 0 300 90" preserveAspectRatio="none"><polyline points="0,70 40,55 80,60 120,35 160,42 200,20 240,28 300,10"/></svg>
+            </div>
+            <div class="dashboard-mock__rows">
+              <div class="row-bar" style="width:82%"></div>
+              <div class="row-bar" style="width:64%"></div>
+              <div class="row-bar" style="width:47%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="split__copy" data-reveal>
+      <span class="eyebrow">Soluciones a medida</span>
+      <h2 class="section__title">Tu proceso. <span class="text-gradient">Nuestra tecnología.</span></h2>
+      <p class="section__lead">En NeptunData no partimos de una plantilla: estudiamos cómo trabaja tu equipo hoy y construimos el sistema alrededor de ese proceso, no al revés.</p>
+      <ul class="checklist">
+        <li>Relevamiento de procesos reales antes de escribir una línea de código.</li>
+        <li>Arquitectura pensada para crecer con tu operación.</li>
+        <li>Integraciones con las herramientas que ya usas.</li>
+        <li>Acompañamiento durante la adopción del equipo.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 05. CÓMO TRABAJAMOS ============ -->
+<section class="section section--dark" id="proceso">
+  <div class="container">
+    <div class="section__head section__head--light" data-reveal>
+      <span class="eyebrow eyebrow--light">Metodología</span>
+      <h2 class="section__title section__title--light">Cómo trabajamos</h2>
+      <p class="section__lead section__lead--light">Un proceso claro, de principio a fin, para que siempre sepas en qué etapa está tu proyecto.</p>
+    </div>
+
+    <div class="process">
+      <div class="process__line" aria-hidden="true"></div>
+
+      <div class="process__step" data-reveal>
+        <span class="process__num">01</span>
+        <h3>Descubrimiento</h3>
+        <p>Entendemos tu operación, tus objetivos y los procesos que necesitas digitalizar.</p>
+      </div>
+      <div class="process__step" data-reveal>
+        <span class="process__num">02</span>
+        <h3>Diseño</h3>
+        <p>Definimos la arquitectura de la solución y la experiencia de uso junto a tu equipo.</p>
+      </div>
+      <div class="process__step" data-reveal>
+        <span class="process__num">03</span>
+        <h3>Desarrollo</h3>
+        <p>Construimos el sistema con entregas incrementales que puedes validar en el camino.</p>
+      </div>
+      <div class="process__step" data-reveal>
+        <span class="process__num">04</span>
+        <h3>Implementación y soporte</h3>
+        <p>Desplegamos, capacitamos a tu equipo y acompañamos la operación post-lanzamiento.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 06. PORTAFOLIO / PROYECTOS ============ -->
+<section class="section" id="proyectos">
+  <div class="container">
+    <div class="section__head" data-reveal>
+      <span class="eyebrow">Portafolio</span>
+      <h2 class="section__title">Tecnología aplicada a problemas reales.</h2>
+      <p class="section__lead">Proyectos conceptuales que ilustran el tipo de solución que desarrollamos. Se identifican como demostrativos.</p>
+    </div>
+
+    <div class="cases-grid">
+      <article class="case-card" data-reveal>
+        <span class="case-card__tag">Proyecto demostrativo</span>
+        <div class="case-card__visual case-card__visual--erp" aria-hidden="true">
+          <svg viewBox="0 0 200 120"><rect x="10" y="20" width="55" height="80" rx="4"/><rect x="75" y="20" width="115" height="35" rx="4"/><rect x="75" y="62" width="55" height="38" rx="4"/><rect x="137" y="62" width="53" height="38" rx="4"/></svg>
+        </div>
+        <h3>Panel de operaciones para distribuidora</h3>
+        <p class="case-card__sector">Sector: Distribución y logística</p>
+        <p class="case-card__desc"><strong>Problema:</strong> control de inventario disperso en hojas de cálculo. <strong>Solución:</strong> ERP a medida con módulo de almacén e inventario en tiempo real. <strong>Resultado:</strong> reducción de errores de stock y reportes centralizados.</p>
+      </article>
+
+      <article class="case-card" data-reveal>
+        <span class="case-card__tag">Proyecto demostrativo</span>
+        <div class="case-card__visual case-card__visual--ecom" aria-hidden="true">
+          <svg viewBox="0 0 200 120"><rect x="10" y="15" width="180" height="30" rx="4"/><rect x="10" y="55" width="55" height="50" rx="4"/><rect x="72" y="55" width="55" height="50" rx="4"/><rect x="134" y="55" width="56" height="50" rx="4"/></svg>
+        </div>
+        <h3>Tienda online para marca de indumentaria</h3>
+        <p class="case-card__sector">Sector: Retail / e-commerce</p>
+        <p class="case-card__desc"><strong>Problema:</strong> ventas dependientes exclusivamente de tienda física. <strong>Solución:</strong> e-commerce con catálogo, carrito y pagos integrados. <strong>Resultado:</strong> nuevo canal de venta digital operativo.</p>
+      </article>
+
+      <article class="case-card" data-reveal>
+        <span class="case-card__tag">Proyecto demostrativo</span>
+        <div class="case-card__visual case-card__visual--edu" aria-hidden="true">
+          <svg viewBox="0 0 200 120"><circle cx="50" cy="60" r="35"/><rect x="100" y="30" width="90" height="14" rx="3"/><rect x="100" y="53" width="90" height="14" rx="3"/><rect x="100" y="76" width="60" height="14" rx="3"/></svg>
+        </div>
+        <h3>Plataforma académica para instituto</h3>
+        <p class="case-card__sector">Sector: Educación</p>
+        <p class="case-card__desc"><strong>Problema:</strong> gestión manual de asistencia y calificaciones. <strong>Solución:</strong> sistema educativo con módulos de cursos, evaluación y asistencia. <strong>Resultado:</strong> reportes académicos centralizados y automáticos.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 07. TECNOLOGÍAS ============ -->
+<section class="section section--tech" id="tecnologias">
+  <div class="container">
+    <div class="section__head section__head--light" data-reveal>
+      <span class="eyebrow eyebrow--light">Stack tecnológico</span>
+      <h2 class="section__title section__title--light">Tecnología sólida, sin humo.</h2>
+      <p class="section__lead section__lead--light">Trabajamos con herramientas probadas en producción para construir sistemas estables y escalables.</p>
+    </div>
+  </div>
+
+  <div class="tech-marquee" data-reveal>
+    <div class="tech-marquee__track">
+      <!-- Grupo 1 -->
+      <div class="tech-chip"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="M2 12l10 5 10-5"/><path d="M2 17l10 5 10-5"/></svg><span>React</span></div>
+      <div class="tech-chip"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2c5.5 3 5.5 7 5.5 10s-2.5 8-5.5 10c-3-2-5.5-7-5.5-10S6.5 5 12 2Z"/></svg><span>Node.js</span></div>
+      <div class="tech-chip"><svg viewBox="0 0 24 24" fill="none"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6"/><path d="M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg><span>PostgreSQL</span></div>
+      <div class="tech-chip"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 9l3 3-3 3M13 15h4"/></svg><span>TypeScript</span></div>
+      <div class="tech-chip"><svg viewBox="0 0 24 24" fill="none"><path d="M4 17V7l8-4 8 4v10l-8 4-8-4Z"/><path d="M4 7l8 4 8-4M12 11v10"/></svg><span>Docker</span></div>
+      <div class="tech-chip"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8"/><circle cx="12" cy="12" r="3.2"/></svg><span>AWS</span></div>
+      <div class="tech-chip"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></svg><span>Flutter</span></div>
+      <div class="tech-chip"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12a8 8 0 1 1 16 0 8 8 0 0 1-16 0Z"/><path d="M12 8v4l3 2"/></svg><span>Python</span></div>
+      <!-- Grupo 2 (duplicado para loop continuo) -->
+      <div class="tech-chip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="M2 12l10 5 10-5"/><path d="M2 17l10 5 10-5"/></svg><span>React</span></div>
+      <div class="tech-chip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2c5.5 3 5.5 7 5.5 10s-2.5 8-5.5 10c-3-2-5.5-7-5.5-10S6.5 5 12 2Z"/></svg><span>Node.js</span></div>
+      <div class="tech-chip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6"/><path d="M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg><span>PostgreSQL</span></div>
+      <div class="tech-chip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 9l3 3-3 3M13 15h4"/></svg><span>TypeScript</span></div>
+      <div class="tech-chip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 17V7l8-4 8 4v10l-8 4-8-4Z"/><path d="M4 7l8 4 8-4M12 11v10"/></svg><span>Docker</span></div>
+      <div class="tech-chip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8"/><circle cx="12" cy="12" r="3.2"/></svg><span>AWS</span></div>
+      <div class="tech-chip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></svg><span>Flutter</span></div>
+      <div class="tech-chip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12a8 8 0 1 1 16 0 8 8 0 0 1-16 0Z"/><path d="M12 8v4l3 2"/></svg><span>Python</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 08. POR QUÉ NEPTUNDATA ============ -->
+<section class="section" id="beneficios">
+  <div class="container">
+    <div class="section__head" data-reveal>
+      <span class="eyebrow">Por qué NeptunData</span>
+      <h2 class="section__title">Resultados, no solo tecnología.</h2>
+    </div>
+
+    <div class="benefits-grid">
+      <div class="benefit" data-reveal>
+        <div class="benefit__icon"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/><circle cx="12" cy="12" r="4"/></svg></div>
+        <h3>Soluciones personalizadas</h3>
+        <p>Cada sistema se diseña sobre tu proceso real, no sobre una plantilla genérica.</p>
+      </div>
+      <div class="benefit" data-reveal>
+        <div class="benefit__icon"><svg viewBox="0 0 24 24" fill="none"><path d="M4 20V10M12 20V4M20 20v-7"/></svg></div>
+        <h3>Tecnología escalable</h3>
+        <p>Arquitecturas preparadas para crecer junto con tu operación y tu equipo.</p>
+      </div>
+      <div class="benefit" data-reveal>
+        <div class="benefit__icon"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3 3 7v5c0 5 4 8 9 9 5-1 9-4 9-9V7l-9-4Z"/></svg></div>
+        <h3>Acompañamiento y soporte</h3>
+        <p>Seguimos junto a tu equipo después del lanzamiento, no solo durante el desarrollo.</p>
+      </div>
+      <div class="benefit" data-reveal>
+        <div class="benefit__icon"><svg viewBox="0 0 24 24" fill="none"><path d="M4 4v16h16"/><path d="M8 15l3-4 3 3 4-6"/></svg></div>
+        <h3>Automatización de procesos</h3>
+        <p>Eliminamos tareas manuales repetitivas para que tu equipo se enfoque en decisiones.</p>
+      </div>
+      <div class="benefit" data-reveal>
+        <div class="benefit__icon"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9"/></svg></div>
+        <h3>Enfoque en resultados</h3>
+        <p>Medimos el éxito del proyecto por su impacto real en tu operación, no por entregables.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 09. CTA FINAL ============ -->
+<section class="cta-final">
+  <div class="cta-final__glow" aria-hidden="true"></div>
+  <div class="container cta-final__inner" data-reveal>
+    <h2>¿Tienes un proceso que necesita digitalizarse?</h2>
+    <p>Cuéntanos qué necesitas y diseñemos juntos una solución.</p>
+    <a href="#contacto" class="btn btn--light">Hablemos de tu proyecto</a>
+  </div>
+</section>
+
+<!-- ============ 10. CONTACTO ============ -->
+<section class="section" id="contacto">
+  <div class="container contact">
+    <div class="contact__info" data-reveal>
+      <span class="eyebrow">Contacto</span>
+      <h2 class="section__title">Hablemos de tu proyecto.</h2>
+      <p class="section__lead">Cuéntanos qué proceso quieres digitalizar y te contactaremos para conversar sobre la mejor solución.</p>
+
+      <ul class="contact__channels">
+        <li>
+          <span class="contact__channel-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M4 4h16v16H4z" style="display:none"/><path d="M22 6.5 12 13 2 6.5"/><rect x="2" y="4.5" width="20" height="15" rx="2"/></svg></span>
+          <div><strong>Correo</strong><span>contacto@neptundata.com</span></div>
+        </li>
+        <li>
+          <span class="contact__channel-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M4 4h4l1.5 4-2 1.6a13 13 0 0 0 6 6l1.6-2 4 1.5V19a1 1 0 0 1-1.1 1A16 16 0 0 1 4 5.1 1 1 0 0 1 4 4Z"/></svg></span>
+          <div><strong>WhatsApp / Comercial</strong><span>+51 900 000 000</span></div>
+        </li>
+        <li>
+          <span class="contact__channel-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M12 21s-7-6-7-11.5A7 7 0 0 1 19 9.5C19 15 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span>
+          <div><strong>Ubicación</strong><span>Trabajamos de forma remota, con clientes en toda la región</span></div>
+        </li>
+      </ul>
+    </div>
+
+    <form class="contact__form" id="contactForm" data-reveal novalidate>
+      <div class="form-row">
+        <div class="form-field">
+          <label for="fname">Nombre</label>
+          <input type="text" id="fname" name="nombre" placeholder="Tu nombre" required>
+        </div>
+        <div class="form-field">
+          <label for="fcompany">Empresa</label>
+          <input type="text" id="fcompany" name="empresa" placeholder="Nombre de tu empresa">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-field">
+          <label for="femail">Correo</label>
+          <input type="email" id="femail" name="correo" placeholder="tu@correo.com" required>
+        </div>
+        <div class="form-field">
+          <label for="fphone">Teléfono / WhatsApp</label>
+          <input type="tel" id="fphone" name="telefono" placeholder="+51 900 000 000">
+        </div>
+      </div>
+      <div class="form-field">
+        <label for="fsolution">Tipo de solución</label>
+        <select id="fsolution" name="solucion">
+          <option value="">Selecciona una opción</option>
+          <option value="erp">ERP</option>
+          <option value="crm">CRM</option>
+          <option value="ecommerce">Tienda online</option>
+          <option value="almacen">Sistema de almacén</option>
+          <option value="educativo">Sistema educativo</option>
+          <option value="ventas">Ventas y compras</option>
+          <option value="app">Aplicación móvil</option>
+          <option value="web">Página web</option>
+          <option value="otro">Otro</option>
+        </select>
+      </div>
+      <div class="form-field">
+        <label for="fmessage">Mensaje</label>
+        <textarea id="fmessage" name="mensaje" rows="4" placeholder="Cuéntanos brevemente qué necesitas" required></textarea>
+      </div>
+      <button type="submit" class="btn btn--primary btn--block">Enviar consulta</button>
+      <p class="form-note" id="formNote" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ 11. FOOTER ============ -->
+<footer class="footer">
+  <div class="container footer__grid">
+    <div class="footer__brand">
+      <img src="assets/img/logo-trimmed.png" alt="NeptunData" class="footer__logo">
+      <p>Soluciones tecnológicas para transformar y hacer crecer tu negocio.</p>
+    </div>
+
+    <div class="footer__col">
+      <h4>Enlaces</h4>
+      <a href="#inicio">Inicio</a>
+      <a href="#servicios">Servicios</a>
+      <a href="#nosotros">Nosotros</a>
+      <a href="#proyectos">Proyectos</a>
+    </div>
+
+    <div class="footer__col">
+      <h4>Servicios</h4>
+      <a href="#servicios">ERP &amp; CRM</a>
+      <a href="#servicios">Tiendas online</a>
+      <a href="#servicios">Apps móviles</a>
+      <a href="#servicios">Páginas web</a>
+    </div>
+
+    <div class="footer__col">
+      <h4>Contacto</h4>
+      <a href="mailto:contacto@neptundata.com">contacto@neptundata.com</a>
+      <a href="#contacto">Solicitar propuesta</a>
+      <div class="footer__social">
+        <a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7.5v.01M12 17v-4.5c0-1.4 1-2.2 2.2-2.2 1.2 0 1.8.9 1.8 2.2V17"/></svg></a>
+        <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1"/></svg></a>
+      </div>
+    </div>
+  </div>
+
+  <div class="container footer__bottom">
+    <span>© <span id="year"></span> NeptunData. Todos los derechos reservados.</span>
+  </div>
+</footer>
+
+<script src="js/script.js"></script>
+</body>
+</html>
