@@ -127,26 +127,105 @@ document.addEventListener('DOMContentLoaded', () => {
   counters.forEach(counter => counterObserver.observe(counter));
 
   /* ---------------------------------------------------------
-     Formulario de contacto (demo front-end)
+     Línea de progreso animada en "Cómo trabajamos"
+  --------------------------------------------------------- */
+  const processLine = document.getElementById('processLine');
+
+  if (processLine) {
+    const lineObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          processLine.classList.add('is-filled');
+          lineObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.4 });
+
+    lineObserver.observe(processLine);
+  }
+
+  /* ---------------------------------------------------------
+     Formulario de contacto → envía la consulta por WhatsApp o Correo
   --------------------------------------------------------- */
   const form = document.getElementById('contactForm');
   const formNote = document.getElementById('formNote');
+  const WHATSAPP_NUMBER = '51936495455'; // Número comercial que recibe las consultas del formulario
+  const EMAIL_DESTINO = 'derex.munayco22@gmail.com'; // Correo que recibe las consultas del formulario
 
-  if (form) {
-    form.addEventListener('submit', (e) => {
-      e.preventDefault();
+  // Valida el formulario y arma los datos + etiqueta de solución legible
+  function getContactData() {
+    if (!form.checkValidity()) {
+      formNote.textContent = 'Por favor completa los campos obligatorios.';
+      formNote.style.color = '#c0392b';
+      form.reportValidity();
+      return null;
+    }
 
-      if (!form.checkValidity()) {
-        formNote.textContent = 'Por favor completa los campos obligatorios.';
-        formNote.style.color = '#c0392b';
-        return;
-      }
+    const data = Object.fromEntries(new FormData(form).entries());
 
-      const data = Object.fromEntries(new FormData(form).entries());
-      console.log('Consulta recibida (demo):', data);
+    // Convierte el value del <select> en el texto visible (ej: "erp" -> "ERP")
+    const solutionSelect = document.getElementById('fsolution');
+    const solutionLabel = solutionSelect.selectedOptions.length
+      ? solutionSelect.selectedOptions[0].text
+      : '';
+    data.solucionLabel = (solutionLabel && solutionLabel !== 'Selecciona una opción') ? solutionLabel : '-';
 
-      formNote.textContent = '¡Gracias! Tu consulta fue enviada. Te contactaremos pronto.';
+    return data;
+  }
+
+  const sendWhatsappBtn = document.getElementById('sendWhatsapp');
+  const sendEmailBtn = document.getElementById('sendEmail');
+
+  if (sendWhatsappBtn) {
+    sendWhatsappBtn.addEventListener('click', () => {
+      const data = getContactData();
+      if (!data) return;
+
+      const lines = [
+        '*Nueva consulta desde la web — NeptunData*',
+        '',
+        `*Nombre:* ${data.nombre || '-'}`,
+        `*Empresa:* ${data.empresa || '-'}`,
+        `*Correo:* ${data.correo || '-'}`,
+        `*Teléfono:* ${data.telefono || '-'}`,
+        `*Tipo de solución:* ${data.solucionLabel}`,
+        `*Mensaje:* ${data.mensaje || '-'}`,
+      ];
+
+      const whatsappText = encodeURIComponent(lines.join('\n'));
+      const whatsappURL = `https://wa.me/${WHATSAPP_NUMBER}?text=${whatsappText}`;
+
+      formNote.textContent = 'Abriendo WhatsApp para enviar tu consulta...';
       formNote.style.color = '#1769AA';
+
+      window.open(whatsappURL, '_blank', 'noopener');
+      form.reset();
+    });
+  }
+
+  if (sendEmailBtn) {
+    sendEmailBtn.addEventListener('click', () => {
+      const data = getContactData();
+      if (!data) return;
+
+      const subject = `Nueva consulta desde la web — ${data.nombre || 'Cliente'}`;
+      const bodyLines = [
+        `Nombre: ${data.nombre || '-'}`,
+        `Empresa: ${data.empresa || '-'}`,
+        `Correo: ${data.correo || '-'}`,
+        `Teléfono: ${data.telefono || '-'}`,
+        `Tipo de solución: ${data.solucionLabel}`,
+        '',
+        `Mensaje:`,
+        `${data.mensaje || '-'}`,
+      ];
+
+      const mailtoURL = `mailto:${EMAIL_DESTINO}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyLines.join('\n'))}`;
+
+      formNote.textContent = 'Abriendo tu cliente de correo para enviar tu consulta...';
+      formNote.style.color = '#1769AA';
+
+      window.location.href = mailtoURL;
       form.reset();
     });
   }
