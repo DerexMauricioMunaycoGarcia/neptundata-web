@@ -145,50 +145,43 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   /* ---------------------------------------------------------
-     Formulario de contacto → envía la consulta por WhatsApp o Correo
+     Formulario de contacto → envía la consulta directo a WhatsApp
   --------------------------------------------------------- */
   const form = document.getElementById('contactForm');
   const formNote = document.getElementById('formNote');
-  const WHATSAPP_NUMBER = '51936495455'; // Número comercial que recibe las consultas del formulario
-  const EMAIL_DESTINO = 'derex.munayco22@gmail.com'; // Correo que recibe las consultas del formulario
-
-  // Valida el formulario y arma los datos + etiqueta de solución legible
-  function getContactData() {
-    if (!form.checkValidity()) {
-      formNote.textContent = 'Por favor completa los campos obligatorios.';
-      formNote.style.color = '#c0392b';
-      form.reportValidity();
-      return null;
-    }
-
-    const data = Object.fromEntries(new FormData(form).entries());
-
-    // Convierte el value del <select> en el texto visible (ej: "erp" -> "ERP")
-    const solutionSelect = document.getElementById('fsolution');
-    const solutionLabel = solutionSelect.selectedOptions.length
-      ? solutionSelect.selectedOptions[0].text
-      : '';
-    data.solucionLabel = (solutionLabel && solutionLabel !== 'Selecciona una opción') ? solutionLabel : '-';
-
-    return data;
-  }
+  const WHATSAPP_NUMBER = '51945949674'; // Número comercial que recibe las consultas del formulario
 
   const sendWhatsappBtn = document.getElementById('sendWhatsapp');
-  const sendEmailBtn = document.getElementById('sendEmail');
 
   if (sendWhatsappBtn) {
     sendWhatsappBtn.addEventListener('click', () => {
-      const data = getContactData();
-      if (!data) return;
+      if (!form.checkValidity()) {
+        formNote.textContent = 'Por favor completa los campos obligatorios.';
+        formNote.style.color = '#c0392b';
+        form.reportValidity();
+        return;
+      }
 
+      const data = Object.fromEntries(new FormData(form).entries());
+
+      // Convierte el value del <select> en el texto visible (ej: "erp" -> "ERP")
+      const solutionSelect = document.getElementById('fsolution');
+      const solutionLabel = solutionSelect.selectedOptions.length
+        ? solutionSelect.selectedOptions[0].text
+        : '';
+      const solucionFinal = (solutionLabel && solutionLabel !== 'Selecciona una opción') ? solutionLabel : '-';
+
+      // Cabecera de marca (WhatsApp no permite adjuntar imágenes vía enlace,
+      // así que se simula con texto en negrita + emoji a modo de "logo")
       const lines = [
-        '*Nueva consulta desde la web — NeptunData*',
-        '',
+        '🦅 *NEPTUNDATA*',
+        '_Nueva consulta desde la web_',
+        '───────────────',
         `*Nombre:* ${data.nombre || '-'}`,
         `*Empresa:* ${data.empresa || '-'}`,
         `*Correo:* ${data.correo || '-'}`,
         `*Teléfono:* ${data.telefono || '-'}`,
-        `*Tipo de solución:* ${data.solucionLabel}`,
+        `*Tipo de solución:* ${solucionFinal}`,
         `*Mensaje:* ${data.mensaje || '-'}`,
       ];
 
@@ -199,33 +192,6 @@ document.addEventListener('DOMContentLoaded', () => {
       formNote.style.color = '#1769AA';
 
       window.open(whatsappURL, '_blank', 'noopener');
-      form.reset();
-    });
-  }
-
-  if (sendEmailBtn) {
-    sendEmailBtn.addEventListener('click', () => {
-      const data = getContactData();
-      if (!data) return;
-
-      const subject = `Nueva consulta desde la web — ${data.nombre || 'Cliente'}`;
-      const bodyLines = [
-        `Nombre: ${data.nombre || '-'}`,
-        `Empresa: ${data.empresa || '-'}`,
-        `Correo: ${data.correo || '-'}`,
-        `Teléfono: ${data.telefono || '-'}`,
-        `Tipo de solución: ${data.solucionLabel}`,
-        '',
-        `Mensaje:`,
-        `${data.mensaje || '-'}`,
-      ];
-
-      const mailtoURL = `mailto:${EMAIL_DESTINO}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyLines.join('\n'))}`;
-
-      formNote.textContent = 'Abriendo tu cliente de correo para enviar tu consulta...';
-      formNote.style.color = '#1769AA';
-
-      window.location.href = mailtoURL;
       form.reset();
     });
   }

@@ -5,6 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>NeptunData — Tecnología que impulsa tu negocio</title>
 <meta name="description" content="NeptunData desarrolla soluciones digitales a medida: ERP, CRM, tiendas online, sistemas de almacén, plataformas educativas, apps móviles y páginas web.">
+<meta name="theme-color" content="#123B70">
+
+<!-- Open Graph / WhatsApp / Facebook -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="NeptunData — Tecnología que impulsa tu negocio">
+<meta property="og:description" content="Desarrollamos soluciones digitales a medida: ERP, CRM, tiendas online, sistemas de almacén, plataformas educativas, apps móviles y páginas web.">
+<meta property="og:image" content="assets/img/logo-trimmed.png">
+<meta property="og:locale" content="es_PE">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="NeptunData — Tecnología que impulsa tu negocio">
+<meta name="twitter:description" content="Soluciones digitales a medida para automatizar procesos y hacer crecer tu negocio.">
+<meta name="twitter:image" content="assets/img/logo-trimmed.png">
 
 <link rel="icon" type="image/png" href="assets/img/logo-trimmed.png">
 
@@ -13,6 +27,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <link rel="stylesheet" href="css/style.css">
+<noscript><style>body{opacity:1 !important;}</style></noscript>
 </head>
 <body>
 
@@ -424,6 +439,7 @@
     </div>
   </div>
 
+  <div class="container tech-marquee-wrap">
   <div class="tech-marquee tech-marquee--row1" data-reveal>
     <div class="tech-marquee__track">
       <!-- Grupo 1 -->
@@ -452,6 +468,8 @@
       <div class="tech-chip" aria-hidden="true"><span class="tech-chip__icon tech-chip__icon--docker"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="11" width="4" height="3.4" fill="white"/><rect x="8" y="11" width="4" height="3.4" fill="white"/><rect x="13" y="11" width="4" height="3.4" fill="white"/><rect x="8" y="7" width="4" height="3.4" fill="white"/><rect x="13" y="7" width="4" height="3.4" fill="white"/><path d="M2.5 14.5c0 4 3.8 5.5 8.7 5.5 5.4 0 9.3-2.3 10.8-6.3.9.1 2-.3 2-1.6 0 0-1-1-2.6-.6-1.3-1-3-1-3-1s-1 1.3-.2 3.1c-.7.4-1.9.9-3.7.9H2.5Z" fill="white" opacity="0.85"/></svg></span><span>Docker</span></div>
       <div class="tech-chip" aria-hidden="true"><span class="tech-chip__icon tech-chip__icon--aws"><svg viewBox="0 0 24 24" fill="none"><path d="M4 15a4 4 0 0 1 1.2-7.8A6 6 0 0 1 17 6.2 4.5 4.5 0 0 1 19 15H6Z" fill="white"/></svg></span><span>AWS</span></div>
     </div>
+  </div>
+  </div>
   </div>
 </section>
 
@@ -552,6 +570,7 @@
         <label for="fsolution">Tipo de solución</label>
         <select id="fsolution" name="solucion">
           <option value="">Selecciona una opción</option>
+          <option value="marketing-digital">Marketing Digital</option>
           <option value="erp">ERP</option>
           <option value="crm">CRM</option>
           <option value="ecommerce">Tienda online</option>
@@ -567,18 +586,12 @@
         <label for="fmessage">Mensaje</label>
         <textarea id="fmessage" name="mensaje" rows="4" placeholder="Cuéntanos brevemente qué necesitas" required></textarea>
       </div>
-      <span class="form-choice-label">¿Cómo prefieres enviar tu consulta?</span>
-      <div class="form-actions">
-        <button type="button" id="sendWhatsapp" class="btn btn--primary btn--send">
-          <svg viewBox="0 0 24 24" fill="none"><path d="M4 4h4l1.5 4-2 1.6a13 13 0 0 0 6 6l1.6-2 4 1.5V19a1 1 0 0 1-1.1 1A16 16 0 0 1 4 5.1 1 1 0 0 1 4 4Z"/></svg>
-          Enviar por WhatsApp
-        </button>
-        <button type="button" id="sendEmail" class="btn btn--ghost btn--send">
-          <svg viewBox="0 0 24 24" fill="none"><path d="M22 6.5 12 13 2 6.5"/><rect x="2" y="4.5" width="20" height="15" rx="2"/></svg>
-          Enviar por Correo
-        </button>
-      </div>
+      <button type="button" id="sendWhatsapp" class="btn btn--primary btn--block btn--send">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M4 4h4l1.5 4-2 1.6a13 13 0 0 0 6 6l1.6-2 4 1.5V19a1 1 0 0 1-1.1 1A16 16 0 0 1 4 5.1 1 1 0 0 1 4 4Z"/></svg>
+        Enviar consulta por WhatsApp
+      </button>
       <p class="form-note" id="formNote" role="status" aria-live="polite"></p>
+      <p class="form-disclaimer">Se abrirá WhatsApp con tu consulta ya redactada — solo debes confirmar el envío.</p>
     </form>
   </div>
 </section>
@@ -634,6 +647,16 @@
     <span>© <span id="year"></span> NeptunData. Todos los derechos reservados.</span>
   </div>
 </footer>
+
+<!-- ============ BOTONES FLOTANTES ============ -->
+<a href="https://wa.me/51945949674" target="_blank" rel="noopener" class="float-whatsapp" aria-label="Escríbenos por WhatsApp">
+  <span class="float-whatsapp__pulse" aria-hidden="true"></span>
+  <svg viewBox="0 0 24 24" fill="none"><path d="M4 4h4l1.5 4-2 1.6a13 13 0 0 0 6 6l1.6-2 4 1.5V19a1 1 0 0 1-1.1 1A16 16 0 0 1 4 5.1 1 1 0 0 1 4 4Z"/></svg>
+</a>
+
+<button type="button" class="back-to-top" id="backToTop" aria-label="Volver arriba">
+  <svg viewBox="0 0 24 24" fill="none"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
 
 <script src="js/script.js"></script>
 </body>
