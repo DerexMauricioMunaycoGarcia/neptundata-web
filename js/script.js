@@ -1,4 +1,5 @@
 document.addEventListener('DOMContentLoaded', () => {
+  try {
 
   /* ---------------------------------------------------------
      Año dinámico en el footer
@@ -104,6 +105,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const target = parseInt(el.getAttribute('data-count'), 10);
     const suffix = el.getAttribute('data-suffix') || '';
     const duration = 1400;
+
+    el.textContent = '0' + suffix; // el HTML trae el valor final por defecto; JS anima desde 0
     const start = performance.now();
 
     const tick = (now) => {
@@ -142,6 +145,21 @@ document.addEventListener('DOMContentLoaded', () => {
     }, { threshold: 0.4 });
 
     lineObserver.observe(processLine);
+  }
+
+  /* ---------------------------------------------------------
+     Botón "volver arriba"
+  --------------------------------------------------------- */
+  const backToTop = document.getElementById('backToTop');
+
+  if (backToTop) {
+    window.addEventListener('scroll', () => {
+      backToTop.classList.toggle('is-visible', window.scrollY > 600);
+    }, { passive: true });
+
+    backToTop.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
   }
 
   /* ---------------------------------------------------------
@@ -195,5 +213,21 @@ document.addEventListener('DOMContentLoaded', () => {
       form.reset();
     });
   }
+
+  } catch (err) {
+    // Si algo falla arriba, no debe impedir que el resto de la página funcione
+    console.error('NeptunData: error al inicializar el script', err);
+  }
+
+  /* ---------------------------------------------------------
+     Red de seguridad: garantiza que TODO el contenido con
+     animación de aparición se muestre, pase lo que pase
+     (aunque el observador de scroll falle o tarde)
+  --------------------------------------------------------- */
+  setTimeout(() => {
+    document.querySelectorAll('[data-reveal]').forEach((el) => {
+      el.classList.add('is-visible');
+    });
+  }, 2500);
 
 });

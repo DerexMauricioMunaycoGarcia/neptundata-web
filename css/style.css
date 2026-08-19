@@ -33,7 +33,7 @@
    RESET
    ============================================================= */
 *,*::before,*::after{box-sizing:border-box;}
-html{scroll-behavior:smooth;}
+html{scroll-behavior:smooth; background:var(--gray-dark);}
 body{
   margin:0;
   font-family:var(--font-body);
@@ -167,7 +167,7 @@ p{margin:0; line-height:1.65; color:var(--gray-mid);}
 }
 .navbar__inner{display:flex; align-items:center; justify-content:space-between; gap:24px;}
 .navbar__brand{display:flex; align-items:center; gap:10px;}
-.navbar__logo{height:38px; width:auto;}
+.navbar__logo{height:38px; width:auto; border-radius:9px;}
 .navbar__wordmark{
   font-family:var(--font-display);
   font-weight:600;
@@ -323,6 +323,7 @@ p{margin:0; line-height:1.65; color:var(--gray-mid);}
 .hero__logo{
   position:relative; z-index:2;
   width:230px; height:auto;
+  border-radius:28px;
   filter:drop-shadow(0 18px 40px rgba(18,59,112,0.28));
 }
 @keyframes float{0%,100%{transform:translateY(0);} 50%{transform:translateY(-14px);}}
@@ -440,6 +441,11 @@ p{margin:0; line-height:1.65; color:var(--gray-mid);}
   transition:opacity 0.7s var(--ease), transform 0.7s var(--ease);
 }
 [data-reveal].is-visible{opacity:1; transform:translateY(0);}
+
+/* Red de seguridad: si el navegador no ejecuta JS, muestra el contenido igual */
+@media (scripting: none){
+  [data-reveal]{opacity:1; transform:none;}
+}
 
 /* =============================================================
    SERVICES
@@ -1080,7 +1086,7 @@ p{margin:0; line-height:1.65; color:var(--gray-mid);}
   margin-bottom:16px;
   box-shadow:0 8px 20px rgba(0,0,0,0.25);
 }
-.footer__logo{height:34px; width:auto; display:block;}
+.footer__logo{height:34px; width:auto; display:block; border-radius:8px;}
 .footer__brand p{color:rgba(255,255,255,0.55); font-size:0.88rem; max-width:260px;}
 .footer__col h4{color:var(--white); font-size:0.85rem; text-transform:uppercase; letter-spacing:0.06em; margin-bottom:18px;}
 .footer__col{display:flex; flex-direction:column; gap:12px;}
@@ -1193,4 +1199,89 @@ p{margin:0; line-height:1.65; color:var(--gray-mid);}
   .footer__grid{grid-template-columns:1fr;}
   .hero__card{display:none;}
   .contact__form{padding:26px;}
+}
+
+/* =============================================================
+   PULIDO FINAL — anclas, scrollbar, carga y botones flotantes
+   ============================================================= */
+
+/* Evita que el navbar fijo tape el inicio de cada sección al navegar */
+section[id], .hero[id]{scroll-margin-top:88px;}
+
+/* Scrollbar personalizado (WebKit) */
+::-webkit-scrollbar{width:11px;}
+::-webkit-scrollbar-track{background:var(--gray-light);}
+::-webkit-scrollbar-thumb{
+  background:linear-gradient(180deg, var(--blue-tech), var(--cyan));
+  border-radius:999px;
+  border:2px solid var(--gray-light);
+}
+::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg, var(--blue-deep), var(--blue-tech));}
+/* Firefox */
+html{scrollbar-color:var(--blue-tech) var(--gray-light); scrollbar-width:thin;}
+
+/* Fade-in suave de la página al cargar */
+body{animation:pageFadeIn 0.6s ease forwards;}
+@keyframes pageFadeIn{
+  from{opacity:0;}
+  to{opacity:1;}
+}
+@media (prefers-reduced-motion: reduce){
+  body{opacity:1; animation:none;}
+}
+
+/* --- Botón flotante de WhatsApp --- */
+.float-whatsapp{
+  position:fixed;
+  right:24px; bottom:24px;
+  z-index:1500;
+  width:58px; height:58px;
+  border-radius:50%;
+  background:#25D366;
+  display:flex; align-items:center; justify-content:center;
+  box-shadow:0 10px 28px rgba(37,211,102,0.45);
+  transition:transform 0.3s var(--ease), box-shadow 0.3s var(--ease);
+}
+.float-whatsapp svg{width:28px; height:28px; stroke:var(--white); stroke-width:1.8; fill:none; position:relative; z-index:2;}
+.float-whatsapp:hover{transform:translateY(-4px) scale(1.05); box-shadow:0 16px 34px rgba(37,211,102,0.55);}
+.float-whatsapp__pulse{
+  position:absolute; inset:0;
+  border-radius:50%;
+  background:#25D366;
+  opacity:0.55;
+  animation:whatsappPulse 2.2s ease-out infinite;
+}
+@keyframes whatsappPulse{
+  0%{transform:scale(1); opacity:0.5;}
+  100%{transform:scale(1.7); opacity:0;}
+}
+@media (prefers-reduced-motion: reduce){
+  .float-whatsapp__pulse{animation:none; display:none;}
+}
+
+/* --- Botón volver arriba --- */
+.back-to-top{
+  position:fixed;
+  right:24px; bottom:92px;
+  z-index:1500;
+  width:44px; height:44px;
+  border-radius:50%;
+  background:var(--white);
+  border:1px solid var(--border-soft);
+  display:flex; align-items:center; justify-content:center;
+  box-shadow:var(--shadow-md);
+  cursor:pointer;
+  opacity:0;
+  visibility:hidden;
+  transform:translateY(10px);
+  transition:opacity 0.3s var(--ease), transform 0.3s var(--ease), visibility 0.3s, border-color 0.3s var(--ease);
+}
+.back-to-top.is-visible{opacity:1; visibility:visible; transform:translateY(0);}
+.back-to-top:hover{border-color:var(--cyan);}
+.back-to-top svg{width:18px; height:18px; stroke:var(--blue-deep); stroke-width:2.2; fill:none;}
+
+@media (max-width:640px){
+  .float-whatsapp{right:16px; bottom:16px; width:52px; height:52px;}
+  .float-whatsapp svg{width:25px; height:25px;}
+  .back-to-top{right:16px; bottom:78px; width:40px; height:40px;}
 }
